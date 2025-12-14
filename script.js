@@ -1,4 +1,14 @@
 console.log("Hello World");
+
+// scores globales
+let humanScore = 0;
+let computerScore = 0;
+
+// referencias al DOM
+const resultsDiv = document.getElementById("results");
+const scoreDiv = document.getElementById("score");
+
+// elección de la computadora
 function getComputerChoice() {
   const randomNumber = Math.random();
 
@@ -11,65 +21,57 @@ function getComputerChoice() {
   }
 }
 
-// prueba
-console.log(getComputerChoice());
+// jugar una ronda
+function playRound(humanChoice) {
+  const computerChoice = getComputerChoice();
 
-
-
-function getHumanChoice() {
-  const choice = prompt("Elige: piedra, papel o tijeras");
-  return choice;
-}
-
-// prueba
-console.log(getHumanChoice());
-
-
-
-function playGame() {
-  let humanScore = 0;
-  let computerScore = 0;
-
-  function playRound(humanChoice, computerChoice) {
-    humanChoice = humanChoice.toLowerCase();
-
-    if (humanChoice === computerChoice) {
-      console.log("Empate");
-      return;
-    }
-
-    if (
-      (humanChoice === "piedra" && computerChoice === "tijeras") ||
-      (humanChoice === "papel" && computerChoice === "piedra") ||
-      (humanChoice === "tijeras" && computerChoice === "papel")
-    ) {
-      humanScore++;
-      console.log(`¡Ganas! ${humanChoice} vence a ${computerChoice}`);
-    } else {
-      computerScore++;
-      console.log(`¡Pierdes! ${computerChoice} vence a ${humanChoice}`);
-    }
+  if (humanChoice === computerChoice) {
+    resultsDiv.textContent = "🤝 Empate";
+    return;
   }
 
-  for (let i = 1; i <= 5; i++) {
-    console.log(`--- Ronda ${i} ---`);
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-    playRound(humanSelection, computerSelection);
-  }
-
-  console.log("=== Resultado final ===");
-  console.log(`Humano: ${humanScore}`);
-  console.log(`Computadora: ${computerScore}`);
-
-  if (humanScore > computerScore) {
-    console.log("🎉 ¡Ganaste el juego!");
-  } else if (humanScore < computerScore) {
-    console.log("💀 La computadora gana");
+  if (
+    (humanChoice === "piedra" && computerChoice === "tijeras") ||
+    (humanChoice === "papel" && computerChoice === "piedra") ||
+    (humanChoice === "tijeras" && computerChoice === "papel")
+  ) {
+    humanScore++;
+    resultsDiv.textContent = `¡Ganas! ${humanChoice} vence a ${computerChoice}`;
   } else {
-    console.log("🤝 Empate");
+    computerScore++;
+    resultsDiv.textContent = `¡Pierdes! ${computerChoice} vence a ${humanChoice}`;
+  }
+
+  updateScore();
+  checkWinner();
+}
+
+// actualizar marcador
+function updateScore() {
+  scoreDiv.textContent = `Humano: ${humanScore} | Computadora: ${computerScore}`;
+}
+
+// verificar ganador
+function checkWinner() {
+  if (humanScore === 5) {
+    resultsDiv.textContent = "🎉 ¡Ganaste el juego!";
+    disableButtons();
+  } else if (computerScore === 5) {
+    resultsDiv.textContent = "💀 La computadora ganó el juego";
+    disableButtons();
   }
 }
 
-// iniciar el juego
-playGame();
+// desactivar botones al final
+function disableButtons() {
+  buttons.forEach(button => button.disabled = true);
+}
+
+// botones + eventos
+const buttons = document.querySelectorAll("button");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    playRound(button.id);
+  });
+});
