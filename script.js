@@ -54,10 +54,10 @@ function updateScore() {
 // verificar ganador
 function checkWinner() {
   if (humanScore === 5) {
-    resultsDiv.textContent = "🎉 ¡Ganaste el juego!";
+    resultsDiv.textContent = "🎉 ¡Yay, ganaste el juego!";
     disableButtons();
   } else if (computerScore === 5) {
-    resultsDiv.textContent = "💀 La computadora ganó el juego";
+    resultsDiv.textContent = "💀 Jajajsjjsj La computadora te ganó";
     disableButtons();
   }
 }
